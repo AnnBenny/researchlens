@@ -6,6 +6,8 @@ import Search from "./pages/Search";
 import Library from "./pages/Library";
 import Compare from "./pages/Compare";
 import Analytics from "./pages/Analytics";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
         <Route path="/library" element={<Library />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>
   );
