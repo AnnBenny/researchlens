@@ -9,7 +9,10 @@ from app.api.auth import get_current_user
 from app.db.database import get_db
 from app.models.paper import Paper
 from app.models.user import User
-from app.schemas.paper import PaperRead
+
+from app.models.section import Section
+from app.processing.sections import analyse_pdf
+from app.schemas.paper import PaperRead, SectionRead
 
 router = APIRouter(prefix="/papers", tags=["papers"])
 UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
@@ -32,9 +35,21 @@ def upload_paper(
     path = UPLOAD_DIR / f"{uuid4().hex}.pdf"
     path.write_bytes(content)
 
-    title = Path(file.filename or "Untitled").stem[:500]
-    paper = Paper(user_id=user.id, title=title, file_path=str(path))
+    try:
+        result = analyse_pdf(str(path))
+    except Exception:
+        path.unlink()
+        raise HTTPException(status_code=400, detail="Could not read this PDF")
+
+    title = result["title"] or Path(file.filename or "Untitled").stem
+    paper = Paper(user_id=user.id, title=title[:500], year=result["year"],
+                  authors=result["authors"], file_path=str(path))
     db.add(paper)
+    db.flush()  # gives paper its id before the final save
+
+    for position, section in enumerate(result["sections"], start=1):
+        db.add(Section(paper_id=paper.id, position=position, **section))
+
     db.commit()
     db.refresh(paper)
     return paper
@@ -46,3 +61,15 @@ def list_papers(
     db: Session = Depends(get_db),
 ):
     return db.scalars(select(Paper).where(Paper.user_id == user.id)).all()
+
+@router.get("/{paper_id}/sections", response_model=list[SectionRead])
+def list_sections(
+    paper_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    paper = db.get(Paper, paper_id)
+    if not paper or paper.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Paper not found")
+    query = select(Section).where(Section.paper_id == paper_id)
+    return db.scalars(query.order_by(Section.position)).all()
