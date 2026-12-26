@@ -1,18 +1,9 @@
-import { Link } from "react-router";
+import { Navigate } from "react-router";
+import { isLoggedIn } from "../auth";
+import Register from "./Register";
 
 function Dashboard() {
-  return (
-    <main>
-      <h1>Dashboard</h1>
-      <p>Discover and analyse research papers.</p>
-      <div className="cards">
-        <div className="card">Papers<strong>0</strong></div>
-        <div className="card">Keywords<strong>0</strong></div>
-        <div className="card">Searches<strong>0</strong></div>
-      </div>
-      <p><Link to="/register">Register</Link> | <Link to="/login">Log in</Link></p>
-    </main>
-  );
+  return isLoggedIn() ? <Navigate to="/upload" replace /> : <Register />;
 }
 
 export default Dashboard;

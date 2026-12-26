@@ -13,7 +13,6 @@ function Navbar() {
   return (
     <nav>
       <div className="brand">ResearchLens</div>
-      <NavLink to="/">Dashboard</NavLink>
       {isLoggedIn() ? (
         <>
           <NavLink to="/upload">Upload</NavLink>
@@ -24,7 +23,10 @@ function Navbar() {
           <button className="bottom" onClick={logout}>Log out</button>
         </>
       ) : (
-        <NavLink to="/login" className="bottom">Log in</NavLink>
+        <>
+      <NavLink to="/">Dashboard</NavLink>
+      <NavLink to="/login" className="bottom">Log in</NavLink>
+      </>
       )}
     </nav>
   );

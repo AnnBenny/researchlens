@@ -14,7 +14,7 @@ function Login() {
     try {
       const data = await apiPost("/auth/login", { email, password });
       localStorage.setItem("token", data.access_token);
-      navigate("/library");
+      navigate("/upload");
     } catch (error) {
       setMessage((error as Error).message);
     }
