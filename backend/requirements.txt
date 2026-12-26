@@ -55,6 +55,7 @@ pydantic-extra-types==2.11.1
 pydantic-settings==2.16.4
 pydantic_core==2.50.5
 Pygments==2.21.1
+PyJWT==2.15.1
 pymupdf==2.3
 pymupdf4llm==2.3
 pymupdf_layout==2.3
