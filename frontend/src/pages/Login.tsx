@@ -1,14 +1,23 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
+import { useNavigate } from "react-router";
+import { apiPost } from "../api";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("Login will work once the backend is built.");
+    try {
+      const data = await apiPost("/auth/login", { email, password });
+      localStorage.setItem("token", data.access_token);
+      navigate("/library");
+    } catch (error) {
+      setMessage((error as Error).message);
+    }
   }
 
   return (

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { apiPost } from "../api";
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -8,13 +9,20 @@ function Register() {
   const [confirm, setConfirm] = useState("");
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const navigate = useNavigate()
+
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (password !== confirm) {
       setMessage("Passwords do not match.");
       return;
     }
-    setMessage("Registration will work once the backend is built.");
+    try {
+      await apiPost("/auth/register", { email, password });
+      navigate("/login");
+    } catch (error) {
+      setMessage((error as Error).message);
+    }
   }
 
   return (

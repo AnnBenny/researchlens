@@ -1,23 +1,36 @@
+import { useEffect, useState } from "react";
+import { apiGet } from "../api";
+
 type Paper = {
   id: number;
   title: string;
-  year: number;
+  authors: string | null;
+  year: number | null;
 };
 
-const papers: Paper[] = [
-  { id: 1, title: "Attention Is All You Need", year: 2017 },
-  { id: 2, title: "Passage Re-ranking with BERT", year: 2019 },
-  { id: 3, title: "Dense Passage Retrieval", year: 2020 },
-];
-
 function Library() {
+  const [papers, setPapers] = useState<Paper[]>([]);
+  const [message, setMessage] = useState("Loading...");
+
+  useEffect(() => {
+    apiGet("/papers")
+      .then((data: Paper[]) => {
+        setPapers(data);
+        setMessage(data.length ? "" : "No papers yet.");
+      })
+      .catch((error: Error) => setMessage(error.message));
+  }, []);
+
   return (
     <main>
       <h1>Paper library</h1>
+      <p>{message}</p>
       <ul>
         {papers.map((paper) => (
           <li key={paper.id}>
-            {paper.title} ({paper.year})
+            <strong>{paper.title}</strong> {paper.year && `(${paper.year})`}
+            <br />
+            {paper.authors}
           </li>
         ))}
       </ul>
