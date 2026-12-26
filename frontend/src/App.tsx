@@ -8,6 +8,7 @@ import Compare from "./pages/Compare";
 import Analytics from "./pages/Analytics";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -15,13 +16,15 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route element={<ProtectedRoute />}>
         <Route path="/upload" element={<Upload />} />
         <Route path="/search" element={<Search />} />
         <Route path="/library" element={<Library />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="/analytics" element={<Analytics />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+</Route>
       </Routes>
     </BrowserRouter>
   );

@@ -50,3 +50,5 @@ li { border-left: 4px solid #7c3aed; }
 .card:nth-child(1) { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
 .card:nth-child(2) { background: linear-gradient(135deg, #db2777, #f472b6); }
 .card:nth-child(3) { background: linear-gradient(135deg, #0d9488, #22d3ee); }
+
+nav button.bottom { margin-top: auto; }

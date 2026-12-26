@@ -21,3 +21,19 @@ export async function apiGet(path: string) {
   }
   return response.json();
 }
+
+export async function apiUpload(path: string, file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  const response = await fetch(`/api${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    body: form,
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(response.status === 401 ? "Please log in again."
+      : typeof data.detail === "string" ? data.detail : "Upload failed");
+  }
+  return response.json();
+}
