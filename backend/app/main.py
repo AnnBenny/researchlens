@@ -1,12 +1,13 @@
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import auth, papers
+from app.api import auth, papers, search
 from app.db.database import engine
 
 app = FastAPI(title="ResearchLens API")
 app.include_router(auth.router)
 app.include_router(papers.router)
+app.include_router(search.router)
 
 
 @app.get("/health")
