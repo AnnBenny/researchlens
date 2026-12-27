@@ -47,3 +47,20 @@ export async function apiDelete(path: string) {
     throw new Error(response.status === 401 ? "Please log in again." : "Delete failed");
   }
 }
+
+export async function apiAsk(question: string) {
+  const response = await fetch("/api/ask", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+    body: JSON.stringify({ question }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(response.status === 401 ? "Please log in again."
+      : typeof data.detail === "string" ? data.detail : "Request failed");
+  }
+  return data;
+}

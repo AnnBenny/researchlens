@@ -9,6 +9,7 @@ import Analytics from "./pages/Analytics";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Ask from "./pages/Ask";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/library" element={<Library />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/ask" element={<Ask />} />
 </Route>
       </Routes>
     </BrowserRouter>

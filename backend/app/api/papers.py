@@ -1,7 +1,8 @@
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile
+from app.services.indexing import index_new 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -22,6 +23,7 @@ MAX_SIZE = 20 * 1024 * 1024  # 20 MB
 @router.post("", response_model=PaperRead, status_code=201)
 def upload_paper(
     file: UploadFile,
+    background: BackgroundTasks,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -52,6 +54,7 @@ def upload_paper(
 
     db.commit()
     db.refresh(paper)
+    background.add_task(index_new)
     return paper
 
 

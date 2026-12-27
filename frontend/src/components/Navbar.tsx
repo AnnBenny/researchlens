@@ -17,6 +17,7 @@ function Navbar() {
         <>
           <NavLink to="/upload">Upload</NavLink>
           <NavLink to="/search">Search</NavLink>
+          <NavLink to="/ask">Ask</NavLink>
           <NavLink to="/library">Library</NavLink>
           <NavLink to="/compare">Compare</NavLink>
           <NavLink to="/analytics">Analytics</NavLink>

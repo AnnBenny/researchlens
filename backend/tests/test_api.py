@@ -22,6 +22,7 @@ def client(tmp_path, monkeypatch):
 
     app.dependency_overrides[get_db] = test_db
     monkeypatch.setattr("app.api.papers.UPLOAD_DIR", tmp_path)
+    monkeypatch.setattr("app.api.papers.index_new", lambda: None)
     yield TestClient(app)
     app.dependency_overrides.clear()
 
