@@ -13,13 +13,20 @@ from app.db.database import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate, UserRead
 
+import os
+
 router = APIRouter(prefix="/auth", tags=["auth"])
 password_hasher = PasswordHash.recommended()
 bearer = HTTPBearer()
 
 
 @router.post("/register", response_model=UserRead, status_code=201)
+
 def register(data: UserCreate, db: Session = Depends(get_db)):
+
+    if os.getenv("ALLOW_REGISTRATION", "true") != "true":
+        raise HTTPException(status_code=403, detail="Registration is closed")
+    
     user = User(
         email=data.email.lower(),
         password_hash=password_hasher.hash(data.password),
