@@ -37,3 +37,13 @@ export async function apiUpload(path: string, file: File) {
   }
   return response.json();
 }
+
+export async function apiDelete(path: string) {
+  const response = await fetch(`/api${path}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+  });
+  if (!response.ok) {
+    throw new Error(response.status === 401 ? "Please log in again." : "Delete failed");
+  }
+}

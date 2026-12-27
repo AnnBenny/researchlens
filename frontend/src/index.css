@@ -52,3 +52,10 @@ li { border-left: 4px solid #7c3aed; }
 .card:nth-child(3) { background: linear-gradient(135deg, #0d9488, #22d3ee); }
 
 nav button.bottom { margin-top: auto; }
+
+.paper { position: relative; padding-right: 60px; }
+.paper button.delete-icon {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; padding: 8px; background: transparent; color: #94a3b8;
+}
+.paper button.delete-icon:hover { background: #fee2e2; color: #dc2626; }

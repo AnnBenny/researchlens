@@ -73,3 +73,18 @@ def list_sections(
         raise HTTPException(status_code=404, detail="Paper not found")
     query = select(Section).where(Section.paper_id == paper_id)
     return db.scalars(query.order_by(Section.position)).all()
+
+
+@router.delete("/{paper_id}", status_code=204)
+def delete_paper(
+    paper_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    paper = db.get(Paper, paper_id)
+    if not paper or paper.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Paper not found")
+    path = Path(paper.file_path)
+    db.delete(paper)
+    db.commit()
+    path.unlink(missing_ok=True)
