@@ -1,0 +1,7 @@
+[
+  {"query": "question answering dataset", "relevant": [1, 2, 4]},
+  {"query": "self attention mechanism", "relevant": [29, 31, 32, 33]},
+  {"query": "passage re-ranking", "relevant": [39, 40, 42, 43, 44]},
+  {"query": "training optimizer", "relevant": [34]},
+  {"query": "evaluation metrics", "relevant": [6]}
+]
